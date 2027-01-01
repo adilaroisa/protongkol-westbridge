@@ -123,7 +123,7 @@ const KONTAK = {
 // ---------- Tambahan untuk K05 (laporan milik prodi Teknologi Informasi) ----------
 const PRODI_SAYA = "Teknologi Informasi";
 const LAPORAN_AWAL = [
-  { id: "r1", nama: "Guest Lecture AI in Healthcare", partner: "", jenis: "", bidang: [], tglMulai: "", tglAkhir: "", peserta: "", deskripsi: "", hasil: "", mou: "", files: [], status: "Draft", disimpan: "28 Des 2026" },
+  { id: "r1", nama: "Guest Lecture AI in Healthcare", partner: "", jenis: "", bidang: [], tglMulai: "", tglAkhir: "", peserta: "", deskripsi: "", hasil: "", mou: "", files: [], status: "Draft", disimpan: "" },
   { id: "r2", nama: "Joint Research AI 2026", partner: "p6", jenis: "Joint Research", bidang: ["Teknologi Informasi"], tglMulai: "", tglAkhir: "", peserta: "", deskripsi: "", hasil: "", mou: "", files: [], status: "Draft", disimpan: "5 Nov 2026" },
   { id: "r3", nama: "Summer Exchange", partner: "", jenis: "", bidang: [], tglMulai: "", tglAkhir: "", peserta: "", deskripsi: "", hasil: "", mou: "", files: [], status: "Draft", disimpan: "29 Okt 2026" },
 ];
