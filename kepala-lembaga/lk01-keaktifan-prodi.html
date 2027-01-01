@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitoring Keaktifan Prodi | Westbridge University</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Microsoft Clarity (heatmap + rekaman klik untuk usability testing).
+       Ganti GANTI_ID_CLARITY dengan Project ID dari clarity.microsoft.com -->
+  <script>
+    (function (id) {
+      if (!id || id === "GANTI_ID_CLARITY") return;
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+        t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+      })(window, document, "clarity", "script", id);
+    })("1025g57i55k");
+  </script>
+</head>
+<body>
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">WU</div>
+        <div>
+          <p class="brand-name">Westbridge University</p>
+          <p class="brand-role">Kepala Lembaga Kerja Sama</p>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Menu utama">
+        <a class="nav-item active" aria-current="page" href="lk01-keaktifan-prodi.html">
+          <img src="assets/icons/keaktifan-prodi.svg" alt="" width="20" height="20">Keaktifan Prodi
+        </a>
+        <a class="nav-item" href="#" data-belum-ada title="Halaman UX Designer 3, belum dibuat">
+          <img src="assets/icons/aktivitas-partner.svg" alt="" width="20" height="20">Aktivitas Partner
+        </a>
+        <a class="nav-item" href="#" data-belum-ada title="Halaman UX Designer 3, belum dibuat">
+          <img src="assets/icons/pemanfaatan-mou.svg" alt="" width="20" height="20">Pemanfaatan MoU
+        </a>
+        <a class="nav-item" href="lk04-jenis-kegiatan.html">
+          <img src="assets/icons/jenis-kegiatan.svg" alt="" width="20" height="20">Jenis Kegiatan
+        </a>
+        <a class="nav-item" href="#" data-belum-ada title="Halaman UX Designer 3, belum dibuat">
+          <img src="assets/icons/sebaran-negara.svg" alt="" width="20" height="20">Sebaran Negara
+        </a>
+        <a class="nav-item" href="#" data-belum-ada title="Halaman UX Designer 3, belum dibuat">
+          <img src="assets/icons/partner-tanpa-mou.svg" alt="" width="20" height="20">Partner Tanpa MoU
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Konten -->
+    <main class="content">
+      <header class="page-header">
+        <div>
+          <h1>Monitoring Keaktifan Prodi</h1>
+          <p class="subtitle">Hanya kegiatan Published yang dihitung.</p>
+          <p class="total-box">Total Kegiatan: <strong data-stat="total">25</strong></p>
+        </div>
+        <div class="header-side">
+          <div class="field">
+            <span class="field-label">Tahun Akademik</span>
+            <div class="dropdown w-tahun" data-filter="tahun">
+              <button type="button" class="dropdown-toggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Tahun Akademik">
+                <span class="dropdown-value">2026/2027</span>
+                <img src="assets/icons/caret-down.svg" alt="" width="20" height="20">
+              </button>
+              <div class="dropdown-panel" hidden>
+                <ul role="listbox" aria-label="Tahun Akademik">
+                  <li role="option" tabindex="-1" aria-selected="true">2026/2027</li>
+                  <li role="option" tabindex="-1" aria-selected="false">2025/2026</li>
+                  <li role="option" tabindex="-1" aria-selected="false">2024/2025</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Prodi Aktif</p>
+            <p class="stat-value" data-stat="aktif">14</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Prodi Tidak Aktif</p>
+            <p class="stat-value" data-stat="nonaktif">3</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="toolbar">
+        <h2>Daftar Prodi</h2>
+        <div class="toolbar-filters">
+          <div class="inline-field">
+            <span>Status:</span>
+            <div class="dropdown w-180" data-filter="status">
+              <button type="button" class="dropdown-toggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Status">
+                <span class="dropdown-value">Semua</span>
+                <img src="assets/icons/caret-down.svg" alt="" width="20" height="20">
+              </button>
+              <div class="dropdown-panel" hidden>
+                <ul role="listbox" aria-label="Status">
+                  <li role="option" tabindex="-1" aria-selected="true">Semua</li>
+                  <li role="option" tabindex="-1" aria-selected="false">Aktif</li>
+                  <li role="option" tabindex="-1" aria-selected="false">Tidak Aktif</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="inline-field">
+            <span>Urutkan:</span>
+            <div class="dropdown w-206" data-filter="urutkan">
+              <button type="button" class="dropdown-toggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Urutkan">
+                <span class="dropdown-value">Kegiatan Terbanyak</span>
+                <img src="assets/icons/caret-down.svg" alt="" width="20" height="20">
+              </button>
+              <div class="dropdown-panel" hidden>
+                <ul role="listbox" aria-label="Urutkan">
+                  <li role="option" tabindex="-1" aria-selected="true">Kegiatan Terbanyak</li>
+                  <li role="option" tabindex="-1" aria-selected="false">Kegiatan Tersedikit</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <form class="search-box" data-search="nama">
+            <input type="text" placeholder="Ketik Nama Prodi" aria-label="Cari nama prodi">
+            <button type="submit">Cari</button>
+          </form>
+        </div>
+      </section>
+
+      <div class="table-wrap">
+        <table class="table table-tall" id="tabel-prodi">
+          <thead>
+            <tr>
+              <th style="width: 9.2%">Pilih</th>
+              <th style="width: 25.3%">Nama Prodi</th>
+              <th style="width: 19%">Status</th>
+              <th style="width: 27%">Kegiatan Published</th>
+              <th style="width: 19.5%">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-nama="Teknologi Informasi" data-status="Aktif" data-kegiatan="8">
+              <td><input type="checkbox" class="checkbox" aria-label="Pilih Teknologi Informasi"></td>
+              <td>Teknologi Informasi</td>
+              <td><span class="badge badge-aktif">Aktif</span></td>
+              <td>8</td>
+              <td><a class="btn btn-outline" href="lk01-rincian-prodi.html?prodi=Teknologi%20Informasi&amp;jumlah=8">Rincian</a></td>
+            </tr>
+            <tr data-nama="Sistem Informasi" data-status="Aktif" data-kegiatan="5">
+              <td><input type="checkbox" class="checkbox" aria-label="Pilih Sistem Informasi"></td>
+              <td>Sistem Informasi</td>
+              <td><span class="badge badge-aktif">Aktif</span></td>
+              <td>5</td>
+              <td><a class="btn btn-outline" href="lk01-rincian-prodi.html?prodi=Sistem%20Informasi&amp;jumlah=5">Rincian</a></td>
+            </tr>
+            <tr data-nama="Manajemen" data-status="Aktif" data-kegiatan="3">
+              <td><input type="checkbox" class="checkbox" aria-label="Pilih Manajemen"></td>
+              <td>Manajemen</td>
+              <td><span class="badge badge-aktif">Aktif</span></td>
+              <td>3</td>
+              <td><a class="btn btn-outline" href="lk01-rincian-prodi.html?prodi=Manajemen&amp;jumlah=3">Rincian</a></td>
+            </tr>
+            <tr data-nama="Teknik Sipil" data-status="Tidak Aktif" data-kegiatan="0">
+              <td><input type="checkbox" class="checkbox" aria-label="Pilih Teknik Sipil"></td>
+              <td>Teknik Sipil</td>
+              <td><span class="badge badge-nonaktif">Tidak Aktif</span></td>
+              <td>0</td>
+              <td><a class="btn btn-outline" href="lk01-rincian-prodi.html?prodi=Teknik%20Sipil&amp;jumlah=0">Rincian</a></td>
+            </tr>
+            <tr data-nama="Artificial Intelligence" data-status="Tidak Aktif" data-kegiatan="0">
+              <td><input type="checkbox" class="checkbox" aria-label="Pilih Artificial Intelligence"></td>
+              <td>Artificial Intelligence</td>
+              <td><span class="badge badge-nonaktif">Tidak Aktif</span></td>
+              <td>0</td>
+              <td><a class="btn btn-outline" href="lk01-rincian-prodi.html?prodi=Artificial%20Intelligence&amp;jumlah=0">Rincian</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-actions">
+        <div>
+          <label class="select-all"><input type="checkbox" class="checkbox" id="pilih-semua"> SELECT ALL</label>
+          <p class="hint" id="petunjuk-banding">Pilih minimal 2 prodi untuk membandingkan.</p>
+          <button type="button" class="btn btn-primary" id="tombol-banding">Bandingkan Prodi</button>
+        </div>
+        <div class="table-footer compact" data-total="17" data-per="5">
+          <div class="pagination"><button type="button" data-prev>‹ Sebelumnya</button><button type="button" class="page-num active">1</button><button type="button" class="page-num">2</button><button type="button" class="page-num">3</button><button type="button" class="page-num">4</button><button type="button" data-next>Berikutnya ›</button></div>
+        </div>
+      </div>
+
+      <section class="compare">
+        <h2>Perbandingan Aktivitas Prodi (<span data-tahun>2026/2027</span>)</h2>
+        <p class="compare-empty" id="banding-kosong">Hasil Perbandingan akan muncul di sini.</p>
+
+        <!-- Muncul setelah tombol "Bandingkan Prodi" diklik -->
+        <div id="banding-hasil" hidden>
+          <p class="compare-info"><strong id="banding-jumlah">2 Prodi dipilih.</strong> Persentase dari total 25 kegiatan Published pada Tahun Akademik ini.</p>
+          <div class="chart">
+            <div id="banding-baris">
+              <div class="chart-row">
+                <span>Teknologi Informasi</span>
+                <div class="chart-track"><div class="chart-bar" style="width: 32%"></div></div>
+                <span>32% · 8 kegiatan</span>
+              </div>
+            </div>
+            <div class="chart-axis" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>
