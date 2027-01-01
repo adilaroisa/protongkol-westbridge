@@ -37,4 +37,4 @@ Buka folder ini di VS Code → klik kanan `index.html` → **Open with Live Serv
 ## Catatan
 - Refresh halaman = semua filter dan pilihan kembali ke awal (pakai ini sebelum ganti penguji).
 - Laporan yang di-Publish di K05 langsung muncul di K02 (Referensi Kegiatan) dan di rekam jejak partner (K04), selama halaman belum di-refresh.
-- Satu link Vercel bisa dipakai bersama oleh UX Designer 1 dan 2.
+- Satu link Vercel bisa dipakai bersama
