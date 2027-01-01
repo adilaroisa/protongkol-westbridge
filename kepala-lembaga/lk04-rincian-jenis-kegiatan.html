@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rincian Jenis Kegiatan | Westbridge University</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">WU</div>
+        <div>
+          <p class="brand-name">Westbridge University</p>
+          <p class="brand-role">Kepala Lembaga Kerja Sama</p>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Menu utama">
+        <a class="nav-item" href="lk01-keaktifan-prodi.html">
+          <img src="assets/icons/keaktifan-prodi.svg" alt="" width="20" height="20">Keaktifan Prodi
+        </a>
+        <a class="nav-item" href="#" data-belum-ada title="Halaman UX Designer 3, belum dibuat">
+          <img src="assets/icons/aktivitas-partner.svg" alt="" width="20" height="20">Aktivitas Partner
+        </a>
+        <a class="nav-item" href="#" data-belum-ada title="Halaman UX Designer 3, belum dibuat">
+          <img src="assets/icons/pemanfaatan-mou.svg" alt="" width="20" height="20">Pemanfaatan MoU
+        </a>
+        <a class="nav-item active" aria-current="page" href="lk04-jenis-kegiatan.html">
+          <img src="assets/icons/jenis-kegiatan.svg" alt="" width="20" height="20">Jenis Kegiatan
+        </a>
+        <a class="nav-item" href="#" data-belum-ada title="Halaman UX Designer 3, belum dibuat">
+          <img src="assets/icons/sebaran-negara.svg" alt="" width="20" height="20">Sebaran Negara
+        </a>
+        <a class="nav-item" href="#" data-belum-ada title="Halaman UX Designer 3, belum dibuat">
+          <img src="assets/icons/partner-tanpa-mou.svg" alt="" width="20" height="20">Partner Tanpa MoU
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Konten -->
+    <main class="content">
+      <p class="breadcrumb"><a href="lk04-jenis-kegiatan.html">Analisis Jenis Kegiatan</a> › <span data-nama>Student Exchange</span></p>
+      <a class="btn-back" href="lk04-jenis-kegiatan.html">‹ Kembali ke Analisis Jenis Kegiatan</a>
+
+      <header class="page-header detail-header">
+        <div>
+          <h1>Rincian Jenis Kegiatan: <span data-nama>Student Exchange</span></h1>
+          <p class="subtitle">Hanya kegiatan Published yang dihitung.</p>
+        </div>
+        <div class="header-side header-side-lk04">
+          <div class="field">
+            <span class="field-label">Tahun Akademik</span>
+            <div class="dropdown w-tahun" data-filter="tahun">
+              <button type="button" class="dropdown-toggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Tahun Akademik">
+                <span class="dropdown-value">2026/2027</span>
+                <img src="assets/icons/caret-down.svg" alt="" width="20" height="20">
+              </button>
+              <div class="dropdown-panel" hidden>
+                <ul role="listbox" aria-label="Tahun Akademik">
+                  <li role="option" tabindex="-1" aria-selected="true">2026/2027</li>
+                  <li role="option" tabindex="-1" aria-selected="false">2025/2026</li>
+                  <li role="option" tabindex="-1" aria-selected="false">2024/2025</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="stat-card stat-lg stat-wide">
+            <p class="stat-label">Jumlah Pelaksanaan</p>
+            <p class="stat-value" data-stat="jumlah">24</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="filters">
+        <h2>Filter Kegiatan</h2>
+        <div class="filters-row">
+          <div class="field">
+            <span class="field-label">Partner</span>
+            <div class="input-box w-332" data-search="partner">
+              <input type="text" placeholder="Ketik Nama Partner..." aria-label="Cari nama partner">
+              <button type="button" class="input-clear" aria-label="Hapus teks">×</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field-label">Prodi</span>
+            <div class="dropdown w-305" data-filter="prodi">
+              <button type="button" class="dropdown-toggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Prodi">
+                <span class="dropdown-value">Semua Prodi</span>
+                <img src="assets/icons/caret-down.svg" alt="" width="20" height="20">
+              </button>
+              <div class="dropdown-panel" hidden>
+                <input type="text" class="dropdown-search" placeholder="Cari prodi..." aria-label="Cari prodi...">
+                <ul role="listbox" aria-label="Prodi">
+                  <li role="option" tabindex="-1" aria-selected="true">Semua Prodi</li>
+                  <li role="option" tabindex="-1" aria-selected="false">Artificial Intelligence</li>
+                  <li role="option" tabindex="-1" aria-selected="false">Hukum</li>
+                  <li role="option" tabindex="-1" aria-selected="false">Ilmu Komunikasi</li>
+                  <li role="option" tabindex="-1" aria-selected="false">Kedokteran</li>
+                  <li role="option" tabindex="-1" aria-selected="false">Kedokteran Gigi</li>
+                  <li role="option" tabindex="-1" aria-selected="false">Manajemen</li>
+                  <li role="option" tabindex="-1" aria-selected="false">Sistem Informasi</li>
+                  <li role="option" tabindex="-1" aria-selected="false">Teknik Sipil</li>
+                  <li role="option" tabindex="-1" aria-selected="false">Teknologi Informasi</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field-label">Negara</span>
+            <div class="dropdown w-203" data-filter="negara">
+              <button type="button" class="dropdown-toggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Negara">
+                <span class="dropdown-value">Semua Negara</span>
+                <img src="assets/icons/caret-down.svg" alt="" width="20" height="20">
+              </button>
+              <div class="dropdown-panel" hidden>
+                <input type="text" class="dropdown-search" placeholder="Cari negara..." aria-label="Cari negara...">
+                <ul role="listbox" aria-label="Negara">
+                  <li role="option" tabindex="-1" aria-selected="true">Semua Negara</li>
+                  <li role="option" tabindex="-1" aria-selected="false">Australia</li>
+                  <li role="option" tabindex="-1" aria-selected="false">Belanda</li>
+                  <li role="option" tabindex="-1" aria-selected="false">China</li>
+                  <li role="option" tabindex="-1" aria-selected="false">Denmark</li>
+                  <li role="option" tabindex="-1" aria-selected="false">Indonesia</li>
+                  <li role="option" tabindex="-1" aria-selected="false">Jepang</li>
+                  <li role="option" tabindex="-1" aria-selected="false">Korea Selatan</li>
+                  <li role="option" tabindex="-1" aria-selected="false">Laos</li>
+                  <li role="option" tabindex="-1" aria-selected="false">Malaysia</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-reset" data-reset>Reset</button>
+        </div>
+      </section>
+
+      <div class="table-wrap">
+        <table class="table" id="tabel-kegiatan-jenis">
+          <thead>
+            <tr>
+              <th style="width: 29.1%">Nama Kegiatan</th>
+              <th style="width: 17%">Prodi Pelaksana</th>
+              <th style="width: 21.3%">Partner</th>
+              <th style="width: 13.2%">Negara</th>
+              <th style="width: 19.4%">Tanggal Pelaksanaan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-prodi="Teknologi Informasi" data-partner="Kyoto University" data-negara="Jepang">
+              <td>Pertukaran Mahasiswa Genap 2026</td>
+              <td>Teknologi Informasi</td>
+              <td>Kyoto University</td>
+              <td>Jepang</td>
+              <td>1 Feb – 30 Jun 2026</td>
+            </tr>
+            <tr data-prodi="Sistem Informasi" data-partner="Universitas Malaya" data-negara="Malaysia">
+              <td>Exchange Semester Ganjil</td>
+              <td>Sistem Informasi</td>
+              <td>Universitas Malaya</td>
+              <td>Malaysia</td>
+              <td>1 Sep – 20 Des 2026</td>
+            </tr>
+            <tr data-prodi="Manajemen" data-partner="Chung-Ang University" data-negara="Korea Selatan">
+              <td>Summer Exchange</td>
+              <td>Manajemen</td>
+              <td>Chung-Ang University</td>
+              <td>Korea Selatan</td>
+              <td>15 Jul 2026</td>
+            </tr>
+            <tr data-prodi="Teknik Sipil" data-partner="Hanyang University" data-negara="Korea Selatan">
+              <td>Student Exchange Teknik</td>
+              <td>Teknik Sipil</td>
+              <td>Hanyang University</td>
+              <td>Korea Selatan</td>
+              <td>1 Agu – 15 Des 2026</td>
+            </tr>
+            <tr data-prodi="Teknologi Informasi" data-partner="Universitas Gadjah Mada" data-negara="Indonesia">
+              <td>Pertukaran Mahasiswa Ganjil 2026</td>
+              <td>Teknologi Informasi</td>
+              <td>Universitas Gadjah Mada</td>
+              <td>Indonesia</td>
+              <td>1 Sep – 20 Des 2026</td>
+            </tr>
+            <tr data-prodi="Artificial Intelligence" data-partner="Universitas Gadjah Mada" data-negara="Indonesia">
+              <td>Pertukaran Mahasiswa Ganjil 2026</td>
+              <td>Artificial Intelligence</td>
+              <td>Universitas Gadjah Mada</td>
+              <td>Indonesia</td>
+              <td>1 Sep – 20 Des 2026</td>
+            </tr>
+            <tr data-prodi="Ilmu Komunikasi" data-partner="Universitas Gadjah Mada" data-negara="Indonesia">
+              <td>Pertukaran Mahasiswa Ganjil 2026</td>
+              <td>Ilmu Komunikasi</td>
+              <td>Universitas Gadjah Mada</td>
+              <td>Indonesia</td>
+              <td>1 Sep – 20 Des 2026</td>
+            </tr>
+            <tr data-prodi="Hukum" data-partner="Universitas Gadjah Mada" data-negara="Indonesia">
+              <td>Pertukaran Mahasiswa Ganjil 2026</td>
+              <td>Hukum</td>
+              <td>Universitas Gadjah Mada</td>
+              <td>Indonesia</td>
+              <td>1 Sep – 20 Des 2026</td>
+            </tr>
+            <tr data-prodi="Kedokteran" data-partner="Universitas Gadjah Mada" data-negara="Indonesia">
+              <td>Pertukaran Mahasiswa Ganjil 2026</td>
+              <td>Kedokteran</td>
+              <td>Universitas Gadjah Mada</td>
+              <td>Indonesia</td>
+              <td>1 Sep – 20 Des 2026</td>
+            </tr>
+            <tr data-prodi="Kedokteran Gigi" data-partner="Universitas Gadjah Mada" data-negara="Indonesia">
+              <td>Pertukaran Mahasiswa Ganjil 2026</td>
+              <td>Kedokteran Gigi</td>
+              <td>Universitas Gadjah Mada</td>
+              <td>Indonesia</td>
+              <td>1 Sep – 20 Des 2026</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-footer" data-total="24" data-per="10">
+        <p class="muted" data-info>Menampilkan 1–10 dari 24 kegiatan</p>
+        <label class="per-page muted">Baris per halaman
+          <select data-per-page><option selected>10</option><option>25</option><option>50</option></select>
+        </label>
+        <div class="pagination"><button type="button" data-prev>‹ Sebelumnya</button><button type="button" class="page-num active">1</button><button type="button" class="page-num">2</button><button type="button" class="page-num">3</button><button type="button" data-next>Berikutnya ›</button></div>
+      </div>
+    </main>
+
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analisis Jenis Kegiatan | Westbridge University</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">WU</div>
+        <div>
+          <p class="brand-name">Westbridge University</p>
+          <p class="brand-role">Kepala Lembaga Kerja Sama</p>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Menu utama">
+        <a class="nav-item" href="lk01-keaktifan-prodi.html">
+          <img src="assets/icons/keaktifan-prodi.svg" alt="" width="20" height="20">Keaktifan Prodi
+        </a>
+        <a class="nav-item" href="#" data-belum-ada title="Halaman UX Designer 3, belum dibuat">
+          <img src="assets/icons/aktivitas-partner.svg" alt="" width="20" height="20">Aktivitas Partner
+        </a>
+        <a class="nav-item" href="#" data-belum-ada title="Halaman UX Designer 3, belum dibuat">
+          <img src="assets/icons/pemanfaatan-mou.svg" alt="" width="20" height="20">Pemanfaatan MoU
+        </a>
+        <a class="nav-item active" aria-current="page" href="lk04-jenis-kegiatan.html">
+          <img src="assets/icons/jenis-kegiatan.svg" alt="" width="20" height="20">Jenis Kegiatan
+        </a>
+        <a class="nav-item" href="#" data-belum-ada title="Halaman UX Designer 3, belum dibuat">
+          <img src="assets/icons/sebaran-negara.svg" alt="" width="20" height="20">Sebaran Negara
+        </a>
+        <a class="nav-item" href="#" data-belum-ada title="Halaman UX Designer 3, belum dibuat">
+          <img src="assets/icons/partner-tanpa-mou.svg" alt="" width="20" height="20">Partner Tanpa MoU
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Konten -->
+    <main class="content">
+      <header class="page-header">
+        <div>
+          <h1 class="h1-top">Analisis Jenis Kegiatan</h1>
+          <h2 class="h2-list">Jenis Kegiatan</h2>
+          <p class="hint">Klik "Rincian" untuk membuka halaman rincian jenis kegiatan.</p>
+        </div>
+        <div class="header-side header-side-list">
+          <div class="field">
+            <span class="field-label">Tahun Akademik</span>
+            <div class="dropdown w-tahun" data-filter="tahun">
+              <button type="button" class="dropdown-toggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Tahun Akademik">
+                <span class="dropdown-value">2026/2027</span>
+                <img src="assets/icons/caret-down.svg" alt="" width="20" height="20">
+              </button>
+              <div class="dropdown-panel" hidden>
+                <ul role="listbox" aria-label="Tahun Akademik">
+                  <li role="option" tabindex="-1" aria-selected="true">2026/2027</li>
+                  <li role="option" tabindex="-1" aria-selected="false">2025/2026</li>
+                  <li role="option" tabindex="-1" aria-selected="false">2024/2025</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="table-wrap">
+        <table class="table table-tall table-14" id="tabel-jenis">
+          <thead>
+            <tr>
+              <th style="width: 27.3%">Jenis Kegiatan</th>
+              <th style="width: 8.4%">Jumlah</th>
+              <th style="width: 51.3%">Proporsi</th>
+              <th style="width: 13%">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-jenis="Student Exchange">
+              <td>Student Exchange</td>
+              <td><span data-angka>24</span></td>
+              <td><div class="bar" style="width: 67.2%"></div></td>
+              <td><a class="btn btn-outline" href="lk04-rincian-jenis-kegiatan.html?jenis=Student%20Exchange&amp;jumlah=24">Rincian</a></td>
+            </tr>
+            <tr data-jenis="Guest Lecture">
+              <td>Guest Lecture</td>
+              <td><span data-angka>17</span></td>
+              <td><div class="bar" style="width: 47.6%"></div></td>
+              <td><a class="btn btn-outline" href="lk04-rincian-jenis-kegiatan.html?jenis=Guest%20Lecture&amp;jumlah=17">Rincian</a></td>
+            </tr>
+            <tr data-jenis="Joint Research">
+              <td>Joint Research</td>
+              <td><span data-angka>12</span></td>
+              <td><div class="bar" style="width: 33.6%"></div></td>
+              <td><a class="btn btn-outline" href="lk04-rincian-jenis-kegiatan.html?jenis=Joint%20Research&amp;jumlah=12">Rincian</a></td>
+            </tr>
+            <tr data-jenis="Lecturer Exchange">
+              <td>Lecturer Exchange</td>
+              <td><span data-angka>9</span></td>
+              <td><div class="bar" style="width: 25.2%"></div></td>
+              <td><a class="btn btn-outline" href="lk04-rincian-jenis-kegiatan.html?jenis=Lecturer%20Exchange&amp;jumlah=9">Rincian</a></td>
+            </tr>
+            <tr data-jenis="Short Course / Summer Program">
+              <td>Short Course / Summer Program</td>
+              <td><span data-angka>6</span></td>
+              <td><div class="bar" style="width: 16.8%"></div></td>
+              <td><a class="btn btn-outline" href="lk04-rincian-jenis-kegiatan.html?jenis=Short%20Course%20%2F%20Summer%20Program&amp;jumlah=6">Rincian</a></td>
+            </tr>
+            <tr data-jenis="International Seminar/Conference">
+              <td>International Seminar/Conference</td>
+              <td><span data-angka>3</span></td>
+              <td><div class="bar" style="width: 8.4%"></div></td>
+              <td><a class="btn btn-outline" href="lk04-rincian-jenis-kegiatan.html?jenis=International%20Seminar%2FConference&amp;jumlah=3">Rincian</a></td>
+            </tr>
+            <tr data-jenis="Joint Publication">
+              <td>Joint Publication</td>
+              <td><span data-angka>1</span></td>
+              <td><div class="bar" style="width: 2.8%"></div></td>
+              <td><a class="btn btn-outline" href="lk04-rincian-jenis-kegiatan.html?jenis=Joint%20Publication&amp;jumlah=1">Rincian</a></td>
+            </tr>
+            <tr data-jenis="Community Service">
+              <td>Community Service</td>
+              <td><span data-angka>0</span></td>
+              <td><div class="bar" style="width: 0.0%"></div></td>
+              <td><a class="btn btn-outline" href="lk04-rincian-jenis-kegiatan.html?jenis=Community%20Service&amp;jumlah=0">Rincian</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>
