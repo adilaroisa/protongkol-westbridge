@@ -59,7 +59,7 @@
         <div>
           <h1>Monitoring Keaktifan Prodi</h1>
           <p class="subtitle">Hanya kegiatan Published yang dihitung.</p>
-          <p class="total-box">Total Kegiatan: <strong data-stat="total">25</strong></p>
+          <p class="total-box">Total Kegiatan: <strong data-stat="total">72</strong></p>
         </div>
         <div class="header-side">
           <div class="field">
@@ -141,43 +141,7 @@
               <th style="width: 19.5%">Aksi</th>
             </tr>
           </thead>
-          <tbody>
-            <tr data-nama="Teknologi Informasi" data-status="Aktif" data-kegiatan="8">
-              <td><input type="checkbox" class="checkbox" aria-label="Pilih Teknologi Informasi"></td>
-              <td>Teknologi Informasi</td>
-              <td><span class="badge badge-aktif">Aktif</span></td>
-              <td>8</td>
-              <td><a class="btn btn-outline" href="lk01-rincian-prodi.html?prodi=Teknologi%20Informasi&amp;jumlah=8">Rincian</a></td>
-            </tr>
-            <tr data-nama="Sistem Informasi" data-status="Aktif" data-kegiatan="5">
-              <td><input type="checkbox" class="checkbox" aria-label="Pilih Sistem Informasi"></td>
-              <td>Sistem Informasi</td>
-              <td><span class="badge badge-aktif">Aktif</span></td>
-              <td>5</td>
-              <td><a class="btn btn-outline" href="lk01-rincian-prodi.html?prodi=Sistem%20Informasi&amp;jumlah=5">Rincian</a></td>
-            </tr>
-            <tr data-nama="Manajemen" data-status="Aktif" data-kegiatan="3">
-              <td><input type="checkbox" class="checkbox" aria-label="Pilih Manajemen"></td>
-              <td>Manajemen</td>
-              <td><span class="badge badge-aktif">Aktif</span></td>
-              <td>3</td>
-              <td><a class="btn btn-outline" href="lk01-rincian-prodi.html?prodi=Manajemen&amp;jumlah=3">Rincian</a></td>
-            </tr>
-            <tr data-nama="Teknik Sipil" data-status="Tidak Aktif" data-kegiatan="0">
-              <td><input type="checkbox" class="checkbox" aria-label="Pilih Teknik Sipil"></td>
-              <td>Teknik Sipil</td>
-              <td><span class="badge badge-nonaktif">Tidak Aktif</span></td>
-              <td>0</td>
-              <td><a class="btn btn-outline" href="lk01-rincian-prodi.html?prodi=Teknik%20Sipil&amp;jumlah=0">Rincian</a></td>
-            </tr>
-            <tr data-nama="Artificial Intelligence" data-status="Tidak Aktif" data-kegiatan="0">
-              <td><input type="checkbox" class="checkbox" aria-label="Pilih Artificial Intelligence"></td>
-              <td>Artificial Intelligence</td>
-              <td><span class="badge badge-nonaktif">Tidak Aktif</span></td>
-              <td>0</td>
-              <td><a class="btn btn-outline" href="lk01-rincian-prodi.html?prodi=Artificial%20Intelligence&amp;jumlah=0">Rincian</a></td>
-            </tr>
-          </tbody>
+          <tbody><!-- Diisi otomatis dari js/data.js --></tbody>
         </table>
       </div>
 
@@ -187,7 +151,7 @@
           <p class="hint" id="petunjuk-banding">Pilih minimal 2 prodi untuk membandingkan.</p>
           <button type="button" class="btn btn-primary" id="tombol-banding">Bandingkan Prodi</button>
         </div>
-        <div class="table-footer compact" data-total="17" data-per="5">
+        <div class="table-footer compact" data-per="5">
           <div class="pagination"><button type="button" data-prev>‹ Sebelumnya</button><button type="button" class="page-num active">1</button><button type="button" class="page-num">2</button><button type="button" class="page-num">3</button><button type="button" class="page-num">4</button><button type="button" data-next>Berikutnya ›</button></div>
         </div>
       </div>
@@ -198,7 +162,7 @@
 
         <!-- Muncul setelah tombol "Bandingkan Prodi" diklik -->
         <div id="banding-hasil" hidden>
-          <p class="compare-info"><strong id="banding-jumlah">2 Prodi dipilih.</strong> Persentase dari total 25 kegiatan Published pada Tahun Akademik ini.</p>
+          <p class="compare-info"><strong id="banding-jumlah">2 Prodi dipilih.</strong> Persentase dari total <span data-stat="total">72</span> kegiatan Published pada Tahun Akademik ini.</p>
           <div class="chart">
             <div id="banding-baris">
               <div class="chart-row">
@@ -214,6 +178,7 @@
     </main>
 
   </div>
+  <script src="js/data.js"></script>
   <script src="js/script.js"></script>
 </body>
 </html>
