@@ -11,7 +11,7 @@ Prototype interaktif SRS Westbridge University, user story:
 
 Alamat `#/...` di atas ada di dalam `ketua-prodi/index.html`.
 
-Dibuat dengan HTML, CSS, dan JavaScript biasa (tanpa framework). Semua data fiktif Ketua Prodi ada di `ketua-prodi/js/data.js`.
+Dibuat dengan HTML, CSS, dan JavaScript biasa (tanpa framework). Semua data fiktif Ketua Prodi ada di `ketua-prodi/js/data.js`. Data fiktif Kepala Lembaga ada di `kepala-lembaga/js/data.js`; semua jumlah di LK01 dan LK04 dihitung dari situ.
 
 ## Struktur folder
 ```
