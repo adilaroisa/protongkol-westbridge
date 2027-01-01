@@ -400,8 +400,7 @@ textarea.input { height: auto; resize: vertical; line-height: 20px; }
 .k4 th:last-child, .k4 td:last-child, .k5 th:last-child, .k5 td:last-child { border-right: 0; }
 .k4 .k4-daftar td, .k5 td:not(.empty-cell) { height: 54px; }
 .k4 .k4-daftar { border-color: var(--garis); }
-.k4 .k4-daftar .link { font-size: 16px; font-weight: 400; text-decoration: none; }
-.k4 .k4-daftar .link:hover { text-decoration: underline; }
+.k4 .k4-daftar .link { font-size: 16px; font-weight: 400; }
 .k4 .badge { font-size: 13px; }
 
 /* Stat card 180 x 80 */
@@ -480,7 +479,8 @@ textarea.input { height: auto; resize: vertical; line-height: 20px; }
 .k5 #dd-f-mou { width: 305px; max-width: 100%; }
 .k5 #dd-f-mou .dd-btn { font-size: 14px; }
 .k5 #dd-f-mou .dd-item:not(:first-child) { font-weight: 600; }
-.k5 [data-field="bidang"] > .field-label, .k5 [data-field="tanggal"] > .field-label { font-weight: 700; }
+.k5 .wajib { color: #D92D20; }
+.k5 .field-label .hint { color: var(--n-darker); }
 .k5 .check-grid { gap: 5px 6px; padding: 0 4px; }
 .k5 .check { font-size: 12px; gap: 9px; }
 .k5 .check .cb { width: 13px; height: 13px; border: 1px solid var(--garis); border-radius: 2.5px; }
@@ -504,6 +504,8 @@ textarea.input { height: auto; resize: vertical; line-height: 20px; }
 
 /* K05: upload 482 x 100 */
 .k5 .dropzone { max-width: 482px; min-height: 100px; align-items: center; justify-content: center; border-color: var(--garis); }
+.k5 .drop-text { display: block; }
+.k5 .drop-text u { text-underline-offset: 2px; }
 .k5 .dropzone.has-files .drop-text { display: none; }
 .k5 .file-list { gap: 8px; align-items: center; max-width: 100%; }
 .k5 .file-list:empty { display: none; }
@@ -518,7 +520,7 @@ textarea.input { height: auto; resize: vertical; line-height: 20px; }
 .k5-modal { width: 540px; padding: 28px; gap: 10px; border: 2px solid var(--n-darker); }
 .k5-modal h2 { margin: 0; font-size: 20px; line-height: 24px; }
 .k5-modal p { margin: 0; line-height: 21px; }
-.k5-modal .summary { border-color: var(--n-darker); border-radius: 0; padding: 18px 16px; font-size: 13px; font-weight: 700; }
+.k5-modal .summary { border-color: var(--n-darker); border-radius: 0; padding: 18px 16px; font-size: 13px; }
 .k5-modal .modal-actions { gap: 20px; padding-top: 10px; }
 .k5-modal #pub-batal { width: 181px; padding: 0; }
 .k5-modal #pub-ya { width: 103px; padding: 0; }

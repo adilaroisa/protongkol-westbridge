@@ -125,7 +125,7 @@ const mouLabel = (id) => {
 };
 
 function field(name, label, inner, extraClass = "") {
-  return `<div class="field ${extraClass}" data-field="${name}"><label class="field-label">${label}</label>${inner}<div class="err-msg"></div></div>`;
+  return `<div class="field ${extraClass}" data-field="${name}"><label class="field-label">${label.replace("*", '<span class="wajib">*</span>')}</label>${inner}<div class="err-msg"></div></div>`;
 }
 
 function pageFormLaporan(id) {
@@ -163,7 +163,7 @@ function pageFormLaporan(id) {
     <section class="form-card">
       <h2>2. Isi Pelaksanaan</h2>
       <div class="grid2">
-        ${field("tanggal", "Tanggal Pelaksanaan * (Pilih 1 tanggal untuk kegiatan 1 hari, atau 2 tanggal untuk rentang waktu).",
+        ${field("tanggal", "Tanggal Pelaksanaan * <span class='hint'>(Pilih 1 tanggal untuk kegiatan 1 hari, atau 2 tanggal untuk rentang waktu).</span>",
           `<div class="cal-wrap"><button type="button" class="input cal-btn" id="f-tgl"><span id="f-tgl-label" class="${f.tglMulai ? "" : "ph"}">${f.tglMulai ? fmtRangePanjang(f.tglMulai, f.tglAkhir) : "Pilih Tanggal Pelaksanaan"}</span><span class="cal-ic">${IKON_KALENDER}</span></button></div>`)}
         ${field("peserta", "Jumlah Peserta *", `<input class="input" id="f-peserta" type="number" min="1" value="${esc(f.peserta)}" placeholder="Contoh. 50">`)}
         ${field("deskripsi", "Deskripsi Singkat *", `<textarea class="input" id="f-deskripsi">${esc(f.deskripsi)}</textarea>`)}
@@ -178,7 +178,7 @@ function pageFormLaporan(id) {
         ${field("files", "Dokumentasi / Lampiran (PDF, JPG, PNG, JPEG)", `
           <label class="dropzone" id="f-drop">
             <input type="file" id="f-file" multiple accept=".pdf,.jpg,.jpeg,.png" hidden>
-            <span class="drop-text">Tarik file ke sini atau pilih file</span>
+            <span class="drop-text">Tarik file ke sini atau <u>pilih file</u></span>
             <div class="file-list" id="f-files"></div>
           </label>`)}
       </div>
@@ -385,7 +385,7 @@ function openPublishModal() {
       <h2 id="pub-title">Publish laporan kegiatan?</h2>
       <p>Laporan akan dipublikasikan dan bisa dilihat prodi lain sebagai referensi.<br>Pastikan semua data sudah benar.</p>
       <div class="summary">
-        ${esc(f.nama)}<br>
+        <b>${esc(f.nama)}</b><br>
         ${esc(p.nama)} · ${esc(f.jenis)}<br>
         ${fmtRangePanjang(f.tglMulai, f.tglAkhir)} · ${+f.peserta} peserta<br>
         MoU: ${m ? esc(partnerK05(m.partner).nama) : "Tidak menggunakan MoU"}
