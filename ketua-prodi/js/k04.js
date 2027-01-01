@@ -5,9 +5,15 @@
 
 const stateK04 = {
   list: { q: "", bidang: "", negara: "", page: 1, per: 10 },
-  detail: { pid: null, prodi: "", jenis: "", tahun: "2026/2027", page: 1, per: 10 },
+  detail: { pid: null, prodi: "", jenis: "", tahun: "", page: 1, per: 10 },
 };
-const TAHUN_DEFAULT = "2026/2027";
+const TAHUN_DEFAULT = ""; // "" = Semua Tahun, supaya seluruh rekam jejak langsung terlihat
+// "3 Maret 2026" → "2025/2026" (Tahun Akademik dimulai bulan Agustus, sama dengan Kepala Lembaga)
+function tahunDariTanggal(tgl) {
+  const [, bulan, tahun] = tgl.split(" ");
+  const y = +tahun;
+  return ["Agustus", "September", "Oktober", "November", "Desember"].includes(bulan) ? `${y}/${y + 1}` : `${y - 1}/${y}`;
+}
 const SHORT_STATUS = { aktif: "Berlaku", berakhir: "Berakhir", none: "Belum Ada MoU" };
 const badgeShort = (st) => `<span class="badge ${st}">${SHORT_STATUS[st]}</span>`;
 
@@ -30,7 +36,7 @@ const KEGIATAN_K04 = {
     ["Guest Lecture Pengantar Kerja Sama Internasional", "Teknologi Informasi", "Guest Lecture", "4 Oktober 2026"],
     ["Joint Research Manufaktur Cerdas", "Teknik Mesin", "Joint Research", "20 Oktober 2026"],
     ["Lecturer Exchange Optimasi Rantai Pasok", "Teknik Industri", "Lecturer Exchange", "9 November 2026"],
-  ].map(([nama, prodi, jenis, tgl]) => ({ nama, prodi, jenis, tgl, tahun: TAHUN_DEFAULT })),
+  ].map(([nama, prodi, jenis, tgl]) => ({ nama, prodi, jenis, tgl, tahun: tahunDariTanggal(tgl) })),
 };
 const MOU_K04 = { p6: ["m7"] };
 const URUT_PRODI_K04 = ["Teknologi Informasi", "Sistem Informasi", "Teknik Sipil", "Teknik Mesin", "Teknik Elektro", "Artificial Intelligence", "Teknik Industri"];
@@ -180,7 +186,6 @@ function statCard(label, value) {
 
 function drawRiwayatKegiatan(pid) {
   const s = stateK04.detail;
-  // Dropdown Periode yang bukan bawaan ikut diberi warna "terisi"
   $("#dd-k4d-tahun")?.classList.toggle("has-value", !!s.tahun && s.tahun !== TAHUN_DEFAULT);
   $("#k4d-reset").disabled = !(s.prodi || s.jenis || s.tahun !== TAHUN_DEFAULT);
   const list = kegiatanK04(pid).filter((k) =>
