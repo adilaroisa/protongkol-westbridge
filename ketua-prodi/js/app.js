@@ -480,8 +480,8 @@ function pageKegList() {
     <div class="filters">
       ${ddHTML("keg-prodi", { allLabel: "Semua Prodi", value: s.prodi })}
       ${ddHTML("keg-negara", { allLabel: "Semua Negara", value: s.negara })}
-      ${ddHTML("keg-jenis", { allLabel: "Semua Jenis Kegiatan", label: "Jenis Kegiatan", value: s.jenis })}
-      ${ddHTML("keg-tahun", { allLabel: "Semua Tahun Akademik", label: "Tahun Akademik", value: s.tahun })}
+      ${ddHTML("keg-jenis", { allLabel: "Semua jenis", label: "Jenis Kegiatan", value: s.jenis })}
+      ${ddHTML("keg-tahun", { allLabel: "Semua periode", label: "Tahun Akademik", value: s.tahun })}
       <button type="button" class="btn btn-outline tall" id="keg-reset">Reset</button>
     </div>
     <div id="results"></div>`;
@@ -489,7 +489,7 @@ function pageKegList() {
   bindSearch("keg-q", s, kegSuggestions, redraw);
   registerDD("keg-prodi", { options: uniqSorted(PRODI), allLabel: "Semua Prodi", searchable: true, placeholder: "Cari prodi...", value: s.prodi, onChange: (v) => { s.prodi = v; s.page = 1; redraw(); } });
   registerDD("keg-negara", { options: kegNegara(), allLabel: "Semua Negara", searchable: true, placeholder: "Cari negara...", value: s.negara, onChange: (v) => { s.negara = v; s.page = 1; redraw(); } });
-  registerDD("keg-jenis", { options: JENIS_KEGIATAN, allLabel: "Semua Jenis Kegiatan", label: "Jenis Kegiatan", searchable: false, value: s.jenis, onChange: (v) => { s.jenis = v; s.page = 1; redraw(); } });
+  registerDD("keg-jenis", { options: JENIS_KEGIATAN, allLabel: "Semua jenis", label: "Jenis Kegiatan", searchable: false, value: s.jenis, onChange: (v) => { s.jenis = v; s.page = 1; redraw(); } });
   registerDD("keg-tahun", { options: TAHUN_AKADEMIK, allLabel: "Semua Tahun Akademik", label: "Tahun Akademik", searchable: false, value: s.tahun, onChange: (v) => { s.tahun = v; s.page = 1; redraw(); } });
   $("#keg-reset").addEventListener("click", () => { Object.assign(s, { q: "", prodi: "", negara: "", jenis: "", tahun: "", page: 1 }); pageKegList(); });
   redraw();
@@ -632,7 +632,7 @@ function drawSelbar() {
         const p = partnerOf(id);
         return `<span class="chip">${esc(p.nama)} · ${esc(p.negara)}<button type="button" data-unsel="${id}" aria-label="Hapus ${esc(p.nama)} dari pilihan">${icon("x", 16)}</button></span>`;
       }).join("")}</div>
-      <button type="button" class="btn btn-filled tall" id="par-go" ${n < MIN_PILIH ? "disabled" : ""}>Bandingkan ${icon("arrow-right", 20)}</button>
+      <button type="button" class="btn btn-filled tall" id="par-go" ${n < MIN_PILIH ? "disabled" : ""}>Bandingkan ${icon("arrows-left-right", 20)}</button>
     </div>`;
   $$("[data-unsel]", el).forEach((b) => b.addEventListener("click", () => toggleSel(b.dataset.unsel)));
   $("#par-go").addEventListener("click", () => go("#/partner/bandingkan"));
