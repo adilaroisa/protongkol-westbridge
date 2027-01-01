@@ -43,7 +43,7 @@ Buka folder ini di VS Code → klik kanan `index.html` (yang di folder paling lu
 ## Pasang Microsoft Clarity (heatmap)
 1. Masuk clarity.microsoft.com → **New project** → isi nama dan link Vercel.
 2. Salin **Project ID** (di Settings → Overview).
-3. Di `ketua-prodi/index.html`, ganti `GANTI_ID_CLARITY` dengan Project ID itu → commit → Vercel update otomatis.
+3. Ganti ID Clarity (sekarang `1025g57i55k`) dengan Project ID itu di `ketua-prodi/index.html` dan di keempat file `kepala-lembaga/*.html` → commit → Vercel update otomatis.
 
 ## Catatan
 - Refresh halaman = semua filter dan pilihan kembali ke awal (pakai ini sebelum ganti penguji).
