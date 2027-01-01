@@ -16,8 +16,22 @@ function fmtRange(a, b) {
   const first = da.getFullYear() === db.getFullYear() ? `${da.getDate()} ${BULAN[da.getMonth()]}` : fmtTgl(a);
   return `${first} – ${fmtTgl(b)}`;
 }
+// Di form dan popup publish, nama bulan ditulis lengkap (12 Oktober 2026)
+const fmtRangePanjang = (a, b) => tglPanjang(fmtRange(a, b));
 const tahunAkademikOf = (iso) => { const d = parseISO(iso); const y = d.getFullYear(); return d.getMonth() >= 7 ? `${y}/${y + 1}` : `${y - 1}/${y}`; };
 const todayLabel = () => fmtTgl(toISO(new Date()));
+
+// ---------- Data khusus K05 (isi mengikuti desain Figma) ----------
+// Baru dimasukkan ke data bersama ketika laporan yang memakainya dipublikasikan.
+const PARTNER_K05 = [{ id: "p45", nama: "Universitas Malaka", negara: "Malaysia", bidang: ["Pendidikan"] }];
+const MOU_K05 = [{ id: "m38", partner: "p6", status: "berakhir", lingkup: ["Pertukaran mahasiswa"], mulai: "5 Mar 2020", akhir: "5 Mar 2023" }];
+const JENIS_K05 = ["Guest Lecture", "Joint Research", "Student Exchange", "Joint Publication", "International Seminar/Conference", "Lecturer Exchange", "Community Service", "Short Course / Summer Program"];
+const partnerK05 = (id) => partnerOf(id) || byId(PARTNER_K05, id);
+const mouK05 = (id) => byId(MOUS, id) || byId(MOU_K05, id);
+const gabung = (a, b) => [...a, ...b.filter((x) => !byId(a, x.id))];
+
+const IKON_KALENDER = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17.5" rx="3"/><path d="M3 9h18M7.5 2v4M16.5 2v4"/><path stroke-width="2" d="M7.5 13h.01M12 13h.01M16.5 13h.01M7.5 17h.01M12 17h.01M16.5 17h.01"/></svg>`;
+const IKON_HAPUS = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5h20v14H2zM8 8l8 8M16 8l-8 8"/></svg>`;
 
 const stateK05 = {
   laporan: LAPORAN_AWAL.map((r, i) => ({ ...r, urutSimpan: ["2026-12-28", "2026-11-05", "2026-10-29"][i] || "" })),
@@ -29,7 +43,7 @@ const stateK05 = {
 // ---------- Daftar laporan ----------
 function filterLaporan(s) {
   return stateK05.laporan.filter((r) => {
-    const p = r.partner ? partnerOf(r.partner).nama : "";
+    const p = r.partner ? partnerK05(r.partner).nama : "";
     if (s.q && ![r.nama, p, PRODI_SAYA].some((t) => norm(t).includes(norm(s.q)))) return false;
     if (s.jenis && r.jenis !== s.jenis) return false;
     if (s.prodi && s.prodi !== PRODI_SAYA) return false;
@@ -41,7 +55,7 @@ function pageLaporan() {
   const s = stateK05.list;
   renderSidebar("lapor");
   const all = stateK05.laporan;
-  $("#main").innerHTML = `
+  $("#main").innerHTML = `<div class="k5">
     <div class="head-row">
       <div>
         <h1 class="page-title">Laporan Kegiatan Kerja Sama</h1>
@@ -57,13 +71,13 @@ function pageLaporan() {
     <div class="filters">
       ${ddHTML("k5-jenis", { allLabel: "Semua Jenis Kegiatan", label: "Jenis Kegiatan", value: s.jenis })}
       ${ddHTML("k5-prodi", { allLabel: "Semua Prodi", value: s.prodi })}
-      <div style="width:379px">${searchHTML("k5-q", "Cari nama kegiatan, prodi, atau partner…", s.q).replace('class="search"', 'class="search tall"')}</div>
+      <div class="k5-cari">${searchHTML("k5-q", "Cari nama kegiatan, prodi, atau partner…", s.q).replace('class="search"', 'class="search tall"')}</div>
     </div>
-    <h2 class="h3" style="margin-top:0">Laporan Draft Prodi</h2>
-    <div id="results"></div>`;
+    <h2 class="h3">Laporan Draft Prodi</h2>
+    <div id="results"></div></div>`;
   const redraw = () => drawLaporan();
   bindSearch("k5-q", s, (q) => all.filter((r) => norm(r.nama).includes(norm(q))).map((r) => ({ label: r.nama })), redraw);
-  registerDD("k5-jenis", { options: JENIS_KEGIATAN, allLabel: "Semua Jenis Kegiatan", label: "Jenis Kegiatan", searchable: false, value: s.jenis, onChange: (v) => { s.jenis = v; s.page = 1; redraw(); } });
+  registerDD("k5-jenis", { options: JENIS_K05, allLabel: "Semua Jenis Kegiatan", label: "Jenis Kegiatan", searchable: false, value: s.jenis, onChange: (v) => { s.jenis = v; s.page = 1; redraw(); } });
   registerDD("k5-prodi", { options: uniqSorted(PRODI), allLabel: "Semua Prodi", searchable: true, placeholder: "Cari prodi...", value: s.prodi, onChange: (v) => { s.prodi = v; s.page = 1; redraw(); } });
   redraw();
 }
@@ -79,7 +93,7 @@ function drawLaporan() {
     const { rows, pages, start } = paginate(list, s);
     body = rows.map((r) => `<tr>
         <td>${esc(r.nama)}</td>
-        <td>${r.partner ? esc(partnerOf(r.partner).nama) : "—"}</td>
+        <td>${r.partner ? esc(partnerK05(r.partner).nama) : "—"}</td>
         <td>${r.jenis ? esc(r.jenis) : "—"}</td>
         <td>${r.disimpan || "—"}</td>
         <td><span class="badge ${r.status === "Draft" ? "draft" : "published"}">${r.status}</span></td>
@@ -96,16 +110,18 @@ function drawLaporan() {
 }
 
 // ---------- Form laporan ----------
+const teksMou = (m) => `${partnerK05(m.partner).nama} · ${lingkupText(m.lingkup)} · ${m.mulai} – ${m.akhir}`;
+// MoU yang masih berlaku, ditambah MoU dari desain K05
 function mouOptions(pid) {
-  const list = MOUS.filter((m) => m.status === "aktif" && (!pid || m.partner === pid));
+  const list = [...MOUS.filter((m) => m.status === "aktif"), ...MOU_K05].filter((m) => !pid || m.partner === pid);
   const map = { "Tidak Menggunakan MoU": "none" };
-  list.forEach((m) => (map[`${partnerOf(m.partner).nama} · ${lingkupText(m.lingkup)}`] = m.id));
+  list.forEach((m) => (map[teksMou(m)] = m.id));
   return map;
 }
 const mouLabel = (id) => {
   if (id === "none") return "Tidak Menggunakan MoU";
-  const m = byId(MOUS, id);
-  return m ? `${partnerOf(m.partner).nama} · ${lingkupText(m.lingkup)}` : "";
+  const m = mouK05(id);
+  return m ? teksMou(m) : "";
 };
 
 function field(name, label, inner, extraClass = "") {
@@ -122,14 +138,14 @@ function pageFormLaporan(id) {
   }
   const f = stateK05.form;
   renderSidebar("lapor");
-  const p = f.partner ? partnerOf(f.partner) : null;
-  $("#main").innerHTML = `
+  const p = f.partner ? partnerK05(f.partner) : null;
+  $("#main").innerHTML = `<div class="k5">
     <div class="head-row">
       <div>
         <h1 class="page-title">Laporan Kegiatan Kerja Sama</h1>
         <p class="page-sub" style="margin-top:4px">Prodi: ${PRODI_SAYA} · Kolom bertanda * wajib diisi untuk Publish.</p>
       </div>
-      <div class="status-pill">Status : <span class="badge draft">Draft</span></div>
+      <div class="status-pill">Status : Draft</div>
     </div>
 
     <section class="form-card">
@@ -139,7 +155,7 @@ function pageFormLaporan(id) {
         ${field("prodi", "Prodi Pengusul (Otomatis)", `<input class="input" value="${PRODI_SAYA}" disabled>`)}
         ${field("partner", "Partner *", `<div class="search-wrap" id="sw-f-partner"><input class="input" id="f-partner" autocomplete="off" value="${esc(p ? p.nama : "")}" placeholder="Ketik nama partner, misal. Malaya"></div>`)}
         ${field("negara", "Negara (Otomatis)", `<input class="input" id="f-negara" value="${esc(p ? p.negara : "")}" placeholder="Asal Negara Partner" disabled>`)}
-        ${field("jenis", "Jenis Kegiatan *", ddHTML("f-jenis", { allLabel: "Pilih jenis kegiatan", value: f.jenis, form: true }))}
+        ${field("jenis", "Jenis Kegiatan *", ddHTML("f-jenis", { allLabel: "Jenis Kegiatan", value: f.jenis, form: true }))}
         ${field("bidang", "Bidang Kerja Sama * (boleh lebih dari satu)", `<div class="check-grid">${BIDANG.map((b) => `<label class="check"><input type="checkbox" class="cb" value="${esc(b)}" ${f.bidang.includes(b) ? "checked" : ""}> ${esc(b)}</label>`).join("")}</div>`)}
       </div>
     </section>
@@ -147,22 +163,22 @@ function pageFormLaporan(id) {
     <section class="form-card">
       <h2>2. Isi Pelaksanaan</h2>
       <div class="grid2">
-        ${field("tanggal", "Tanggal Pelaksanaan * <span class='hint'>(Pilih 1 tanggal untuk kegiatan 1 hari, atau 2 tanggal untuk rentang waktu).</span>",
-          `<div class="cal-wrap"><button type="button" class="input cal-btn" id="f-tgl">${icon("calendar-blank", 20)}<span id="f-tgl-label">${f.tglMulai ? fmtRange(f.tglMulai, f.tglAkhir) : "Pilih Tanggal Pelaksanaan"}</span></button></div>`)}
-        ${field("peserta", "Jumlah Peserta *", `<input class="input" id="f-peserta" type="number" min="1" style="width:160px" value="${esc(f.peserta)}" placeholder="Contoh. 50">`)}
-        ${field("deskripsi", "Deskripsi Singkat *", `<textarea class="input" id="f-deskripsi" rows="5" placeholder="Tulis deskripsi singkat kegiatan...">${esc(f.deskripsi)}</textarea>`)}
-        ${field("hasil", "Hasil Kegiatan *", `<textarea class="input" id="f-hasil" rows="5" placeholder="Tulis hasil kegiatan...">${esc(f.hasil)}</textarea>`)}
+        ${field("tanggal", "Tanggal Pelaksanaan * (Pilih 1 tanggal untuk kegiatan 1 hari, atau 2 tanggal untuk rentang waktu).",
+          `<div class="cal-wrap"><button type="button" class="input cal-btn" id="f-tgl"><span id="f-tgl-label" class="${f.tglMulai ? "" : "ph"}">${f.tglMulai ? fmtRangePanjang(f.tglMulai, f.tglAkhir) : "Pilih Tanggal Pelaksanaan"}</span><span class="cal-ic">${IKON_KALENDER}</span></button></div>`)}
+        ${field("peserta", "Jumlah Peserta *", `<input class="input" id="f-peserta" type="number" min="1" value="${esc(f.peserta)}" placeholder="Contoh. 50">`)}
+        ${field("deskripsi", "Deskripsi Singkat *", `<textarea class="input" id="f-deskripsi">${esc(f.deskripsi)}</textarea>`)}
+        ${field("hasil", "Hasil Kegiatan *", `<textarea class="input" id="f-hasil">${esc(f.hasil)}</textarea>`)}
       </div>
     </section>
 
     <section class="form-card">
       <h2>3. Data Pelengkap (Opsional)</h2>
       <div class="grid2">
-        ${field("mou", "MoU yang Digunakan", ddHTML("f-mou", { allLabel: "Pilih MoU / Tidak Menggunakan MoU", value: mouLabel(f.mou), form: true }))}
+        ${field("mou", "MoU yang Digunakan", ddHTML("f-mou", { allLabel: "Pilih MoU/Tidak Menggunakan MoU", value: mouLabel(f.mou), form: true }))}
         ${field("files", "Dokumentasi / Lampiran (PDF, JPG, PNG, JPEG)", `
           <label class="dropzone" id="f-drop">
             <input type="file" id="f-file" multiple accept=".pdf,.jpg,.jpeg,.png" hidden>
-            <span>${icon("upload-simple", 20)} Tarik file ke sini atau <u>pilih file</u></span>
+            <span class="drop-text">Tarik file ke sini atau pilih file</span>
             <div class="file-list" id="f-files"></div>
           </label>`)}
       </div>
@@ -171,7 +187,7 @@ function pageFormLaporan(id) {
     <div class="form-actions">
       <button type="button" class="btn btn-outline" id="f-draft">Simpan Sebagai Draft</button>
       <button type="button" class="btn btn-filled" id="f-publish">Publish Laporan</button>
-    </div>`;
+    </div></div>`;
   bindForm();
 }
 
@@ -188,16 +204,17 @@ function bindForm() {
   }));
 
   // Jenis kegiatan
-  registerDD("f-jenis", { options: JENIS_KEGIATAN, allLabel: "Pilih jenis kegiatan", noAll: true, form: true, searchable: false, value: f.jenis, onChange: (v) => { f.jenis = v; clearErr("jenis"); } });
+  registerDD("f-jenis", { options: JENIS_K05, allLabel: "Jenis Kegiatan", noAll: true, form: true, searchable: false, value: f.jenis, onChange: (v) => { f.jenis = v; clearErr("jenis"); } });
 
   // MoU (opsinya mengikuti partner yang dipilih; hanya MoU yang masih berlaku)
   const setMouOptions = () => {
     const map = mouOptions(f.partner);
     DD["f-mou"].options = Object.keys(map);
     DD["f-mou"].map = map;
+    DD["f-mou"].searchable = !f.partner; // kotak cari hanya perlu kalau daftarnya panjang
     if (f.mou && f.mou !== "none" && !Object.values(map).includes(f.mou)) { f.mou = ""; setDDValue("f-mou", ""); }
   };
-  registerDD("f-mou", { options: [], allLabel: "Pilih MoU / Tidak Menggunakan MoU", noAll: true, form: true, searchable: true, placeholder: "Cari MoU...", value: mouLabel(f.mou),
+  registerDD("f-mou", { options: [], allLabel: "Pilih MoU/Tidak Menggunakan MoU", noAll: true, form: true, searchable: true, placeholder: "Cari MoU...", value: mouLabel(f.mou),
     onChange: (v) => { f.mou = DD["f-mou"].map[v] || ""; } });
   setMouOptions();
 
@@ -207,7 +224,7 @@ function bindForm() {
     closeSuggest();
     const q = inp.value.trim();
     if (!q) return;
-    const sug = PARTNERS.filter((p) => norm(p.nama).includes(norm(q))).slice(0, 6);
+    const sug = gabung(PARTNERS, PARTNER_K05).filter((p) => norm(p.nama).includes(norm(q))).slice(0, 6);
     const box = document.createElement("div");
     box.className = "suggest";
     box.addEventListener("click", (e) => e.stopPropagation());
@@ -217,7 +234,7 @@ function bindForm() {
     box.addEventListener("click", (e) => {
       const b = e.target.closest("button");
       if (!b) return;
-      const p = partnerOf(b.dataset.p);
+      const p = partnerK05(b.dataset.p);
       f.partner = p.id; inp.value = p.nama; $("#f-negara").value = p.negara;
       clearErr("partner"); closeSuggest(); setMouOptions();
     });
@@ -232,7 +249,8 @@ function bindForm() {
 
   // Upload
   const drawFiles = () => {
-    $("#f-files").innerHTML = f.files.map((n, i) => `<div class="file-item"><span>${esc(n)}</span><button type="button" data-rm="${i}" aria-label="Hapus ${esc(n)}">${icon("x-circle", 20)}</button></div>`).join("");
+    $("#f-files").innerHTML = f.files.map((n, i) => `<div class="file-item"><span>${esc(n)}</span><button type="button" data-rm="${i}" aria-label="Hapus ${esc(n)}">${IKON_HAPUS}</button></div>`).join("");
+    $("#f-drop").classList.toggle("has-files", f.files.length > 0);
     $$("[data-rm]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); f.files.splice(+b.dataset.rm, 1); drawFiles(); }));
   };
   const addFiles = (list) => { [...list].forEach((file) => f.files.push(file.name)); drawFiles(); };
@@ -264,7 +282,7 @@ function closeCal() { $(".cal-panel")?.remove(); }
 function drawCal() {
   const panel = $(".cal-panel");
   const y = calView.getFullYear(), m = calView.getMonth();
-  const first = (new Date(y, m, 1).getDay() + 6) % 7; // Senin = 0
+  const first = new Date(y, m, 1).getDay(); // Minggu = 0
   const days = new Date(y, m + 1, 0).getDate();
   const cells = [];
   for (let i = 0; i < first; i++) cells.push(`<span></span>`);
@@ -274,16 +292,18 @@ function drawCal() {
     const inRange = calTmp.a && calTmp.b && iso > calTmp.a && iso < calTmp.b;
     cells.push(`<button type="button" class="day ${sel ? "sel" : ""} ${inRange ? "range" : ""}" data-d="${iso}">${d}</button>`);
   }
+  const sisa = (7 - (cells.length % 7)) % 7;
+  for (let d = 1; d <= sisa; d++) cells.push(`<span class="day next">${d}</span>`);
   panel.innerHTML = `
     <div class="cal-head">
       <button type="button" class="icon-btn" data-nav="-1" aria-label="Bulan sebelumnya">${icon("caret-left", 18)}</button>
       <b>${BULAN_PANJANG[m]} ${y}</b>
       <button type="button" class="icon-btn" data-nav="1" aria-label="Bulan berikutnya">${icon("caret-right", 18)}</button>
     </div>
-    <div class="cal-grid">${["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"].map((d) => `<span class="wd">${d}</span>`).join("")}${cells.join("")}</div>
-    <div class="cal-foot"><span class="muted">${calTmp.a ? fmtRange(calTmp.a, calTmp.b) : "Belum ada tanggal dipilih"}</span><button type="button" class="btn-terapkan" ${calTmp.a ? "" : "disabled"}>Terapkan</button></div>`;
+    <div class="cal-grid">${["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"].map((d) => `<span class="wd">${d}</span>`).join("")}${cells.join("")}</div>
+    <div class="cal-foot"><button type="button" class="btn-terapkan" ${calTmp.a ? "" : "disabled"}>Terapkan</button></div>`;
   $$("[data-nav]", panel).forEach((b) => b.addEventListener("click", () => { calView = new Date(y, m + +b.dataset.nav, 1); drawCal(); }));
-  $$(".day", panel).forEach((b) => b.addEventListener("click", () => {
+  $$("button.day", panel).forEach((b) => b.addEventListener("click", () => {
     const d = b.dataset.d;
     if (!calTmp.a || calTmp.b) calTmp = { a: d, b: "" };
     else if (d < calTmp.a) calTmp = { a: d, b: calTmp.a };
@@ -294,7 +314,8 @@ function drawCal() {
   $(".btn-terapkan", panel).addEventListener("click", () => {
     const f = stateK05.form;
     f.tglMulai = calTmp.a; f.tglAkhir = calTmp.b;
-    $("#f-tgl-label").textContent = fmtRange(f.tglMulai, f.tglAkhir);
+    $("#f-tgl-label").textContent = fmtRangePanjang(f.tglMulai, f.tglAkhir);
+    $("#f-tgl-label").classList.remove("ph");
     const el = $('[data-field="tanggal"]'); el.classList.remove("has-err"); $(".err-msg", el).textContent = "";
     closeCal();
   });
@@ -354,23 +375,23 @@ function cekPublish() {
 
 function openPublishModal() {
   const f = stateK05.form;
-  const p = partnerOf(f.partner);
-  const m = f.mou && f.mou !== "none" ? byId(MOUS, f.mou) : null;
+  const p = partnerK05(f.partner);
+  const m = f.mou && f.mou !== "none" ? mouK05(f.mou) : null;
   const back = document.createElement("div");
-  back.className = "modal-back";
+  back.className = "modal-back k4-back";
   back.id = "modal";
   back.innerHTML = `
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pub-title">
-      <h2 id="pub-title" style="margin:0;font-size:20px;line-height:28px">Publish laporan kegiatan?</h2>
-      <p style="margin:0">Laporan akan dipublikasikan dan bisa dilihat prodi lain sebagai referensi.<br>Pastikan semua data sudah benar.</p>
+    <div class="modal k5-modal" role="dialog" aria-modal="true" aria-labelledby="pub-title">
+      <h2 id="pub-title">Publish laporan kegiatan?</h2>
+      <p>Laporan akan dipublikasikan dan bisa dilihat prodi lain sebagai referensi.<br>Pastikan semua data sudah benar.</p>
       <div class="summary">
-        <b>${esc(f.nama)}</b><br>
+        ${esc(f.nama)}<br>
         ${esc(p.nama)} · ${esc(f.jenis)}<br>
-        ${fmtRange(f.tglMulai, f.tglAkhir)} · ${+f.peserta} peserta<br>
-        MoU: ${m ? esc(partnerOf(m.partner).nama) + " · " + esc(lingkupText(m.lingkup)) : "Tidak menggunakan MoU"}
+        ${fmtRangePanjang(f.tglMulai, f.tglAkhir)} · ${+f.peserta} peserta<br>
+        MoU: ${m ? esc(partnerK05(m.partner).nama) : "Tidak menggunakan MoU"}
       </div>
       <div class="modal-actions">
-        <button type="button" class="btn btn-outline" id="pub-batal">Batal</button>
+        <button type="button" class="btn btn-outline" id="pub-batal">Batal, Kembali ke Form</button>
         <button type="button" class="btn btn-filled" id="pub-ya">Ya, Publish</button>
       </div>
     </div>`;
@@ -384,11 +405,13 @@ function openPublishModal() {
 function publish() {
   const f = stateK05.form;
   const kid = "k" + (KEGIATAN.length + 100);
+  if (!partnerOf(f.partner)) PARTNERS.push(partnerK05(f.partner));
+  if (f.mou && f.mou !== "none" && !byId(MOUS, f.mou)) MOUS.push(mouK05(f.mou));
   KEGIATAN.unshift({
     id: kid, nama: f.nama.trim(), prodi: PRODI_SAYA, partner: f.partner, jenis: f.jenis,
     tgl: fmtRange(f.tglMulai, f.tglAkhir), urut: f.tglMulai, tahun: tahunAkademikOf(f.tglMulai),
     mou: f.mou && f.mou !== "none" ? f.mou : null, peserta: +f.peserta,
-    deskripsi: f.deskripsi.trim(), hasil: f.hasil.trim(), bidang: f.bidang.slice(),
+    deskripsi: f.deskripsi.trim(), hasil: f.hasil.trim(), bidang: f.bidang.slice(), baru: true,
   });
   f.kid = kid;
   simpanLaporan("Published");
