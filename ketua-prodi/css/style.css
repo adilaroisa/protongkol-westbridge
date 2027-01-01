@@ -384,6 +384,7 @@ textarea.input { height: auto; resize: vertical; line-height: 20px; }
 .k4, .k5 { --garis: #969491; display: flex; flex-direction: column; gap: 16px; }
 .k4 .page-title, .k5 .page-title { font-size: 24px; line-height: 28px; }
 .k4 .page-sub, .k5 .page-sub { font-size: 13px; line-height: 16px; color: var(--n-darker); margin: 0; }
+.k4 .page-sub { font-size: 14px; line-height: 18px; }
 .k4 .h3, .k5 .h3 { font-size: 14px; line-height: 18px; font-weight: 600; margin: 0; }
 .k5 .h3 { font-size: 16px; font-weight: 700; margin-bottom: -10px; }
 .k4 .field-label { font-weight: 600; line-height: 14px; margin-bottom: 5px; }
@@ -400,15 +401,14 @@ textarea.input { height: auto; resize: vertical; line-height: 20px; }
 .k4 th:last-child, .k4 td:last-child, .k5 th:last-child, .k5 td:last-child { border-right: 0; }
 .k4 .k4-daftar td, .k5 td:not(.empty-cell) { height: 54px; }
 .k4 .k4-daftar { border-color: var(--garis); }
-.k4 .k4-daftar .link { font-size: 16px; font-weight: 400; text-decoration: none; }
-.k4 .k4-daftar .link:hover { text-decoration: underline; }
-.k4 .badge { font-size: 13px; }
+.k4 .k4-daftar .link { font-size: 16px; font-weight: 600; }
+.k4 .dd-btn, .k5 .dd-btn, .k4 .btn, .k5 .btn, .k4-modal .btn, .k5-modal .btn { font-size: 14px; }
 
 /* Stat card 180 x 80 */
 .k4 .stats { gap: 14px; }
 .k4 .stat, .k5 .stat { height: 80px; padding: 8px; text-align: center; }
-.k4 .stat-label, .k5 .stat-label { font-size: 15px; line-height: 20px; }
-.k4 .stat-value, .k5 .stat-value { font-size: 14px; line-height: 20px; font-weight: 400; }
+.k4 .stat-label, .k5 .stat-label { font-size: 14px; line-height: 20px; font-weight: 400; }
+.k4 .stat-value, .k5 .stat-value { font-size: 32px; line-height: 40px; font-weight: 700; }
 
 /* K04: filter daftar */
 .k4 .k4-filters { margin-top: -12px; }
@@ -427,7 +427,7 @@ textarea.input { height: auto; resize: vertical; line-height: 20px; }
 .k4 .two-col .h3 { font-size: 14px; margin-bottom: 8px; }
 .k4 .tag-box { min-height: 54px; gap: 7px; padding: 10px 14px; border-radius: var(--r-lg); }
 .k4 .count-dot { width: 21px; min-width: 21px; height: 21px; padding: 0; }
-.k4 .btn.sm { width: 79px; height: 30px; padding: 4px 0; font-size: 15px; }
+.k4 .btn.sm { width: 79px; height: 30px; padding: 4px 0; }
 .k4 .filters.labeled { gap: 22px; }
 .k4 .filters.labeled > div { flex: 0 1 305px; min-width: 0; }
 .k4 .filters.labeled .dd-btn { width: 100%; }
@@ -463,7 +463,7 @@ textarea.input { height: auto; resize: vertical; line-height: 20px; }
 .k5 .badge.draft { background: #F7F1DF; color: var(--accent); }
 
 /* K05: form */
-.k5 .status-pill { justify-content: center; width: 123px; height: 38px; padding: 0; font-size: 15px; }
+.k5 .status-pill { justify-content: center; width: 123px; height: 38px; padding: 0; font-size: 14px; font-weight: 400; }
 .k5 .form-card { background: var(--accent-light); border-color: var(--garis); padding: 16px; margin-bottom: 12px; }
 .k5 .form-card h2 { margin: 0 0 6px; line-height: 20px; }
 .k5 .grid2 { gap: 8px 24px; }
@@ -474,13 +474,12 @@ textarea.input { height: auto; resize: vertical; line-height: 20px; }
 .k5 .search-wrap { max-width: 471px; }
 .k5 [data-field="peserta"] .input { width: 120px; }
 .k5 textarea.input { max-width: 482px; height: 103px; }
-.k5 .dd-form .dd-btn { height: 47px; font-size: 15px; }
+.k5 .dd-form .dd-btn { height: 47px; }
 .k5 .dd-form .dd-label.ph { color: var(--n-darker); }
 .k5 #dd-f-jenis { width: 263px; max-width: 100%; }
 .k5 #dd-f-mou { width: 305px; max-width: 100%; }
-.k5 #dd-f-mou .dd-btn { font-size: 14px; }
-.k5 #dd-f-mou .dd-item:not(:first-child) { font-weight: 600; }
-.k5 [data-field="bidang"] > .field-label, .k5 [data-field="tanggal"] > .field-label { font-weight: 700; }
+.k5 .wajib { color: #D92D20; }
+.k5 .field-label .hint { color: var(--n-darker); }
 .k5 .check-grid { gap: 5px 6px; padding: 0 4px; }
 .k5 .check { font-size: 12px; gap: 9px; }
 .k5 .check .cb { width: 13px; height: 13px; border: 1px solid var(--garis); border-radius: 2.5px; }
@@ -504,6 +503,8 @@ textarea.input { height: auto; resize: vertical; line-height: 20px; }
 
 /* K05: upload 482 x 100 */
 .k5 .dropzone { max-width: 482px; min-height: 100px; align-items: center; justify-content: center; border-color: var(--garis); }
+.k5 .drop-text { display: block; }
+.k5 .drop-text u { text-underline-offset: 2px; }
 .k5 .dropzone.has-files .drop-text { display: none; }
 .k5 .file-list { gap: 8px; align-items: center; max-width: 100%; }
 .k5 .file-list:empty { display: none; }
@@ -518,7 +519,7 @@ textarea.input { height: auto; resize: vertical; line-height: 20px; }
 .k5-modal { width: 540px; padding: 28px; gap: 10px; border: 2px solid var(--n-darker); }
 .k5-modal h2 { margin: 0; font-size: 20px; line-height: 24px; }
 .k5-modal p { margin: 0; line-height: 21px; }
-.k5-modal .summary { border-color: var(--n-darker); border-radius: 0; padding: 18px 16px; font-size: 13px; font-weight: 700; }
+.k5-modal .summary { border-color: var(--n-darker); border-radius: 0; padding: 18px 16px; font-size: 13px; }
 .k5-modal .modal-actions { gap: 20px; padding-top: 10px; }
 .k5-modal #pub-batal { width: 181px; padding: 0; }
 .k5-modal #pub-ya { width: 103px; padding: 0; }
