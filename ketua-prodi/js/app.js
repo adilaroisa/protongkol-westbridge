@@ -437,7 +437,7 @@ function pageMouDetail(id) {
         </tbody>
       </table>
     </div>
-    <div><a class="btn btn-outline" href="#/mou">${icon("arrow-left", 20)}Kembali ke daftar</a></div>`;
+    <div><a class="btn btn-outline btn-back" href="#/mou">${icon("arrow-left", 20)}Kembali</a></div>`;
 }
 
 // =============================================================
@@ -561,7 +561,7 @@ function pageKegDetail(id) {
         </div>
       </section>
     </div>
-    <div><a class="btn btn-outline" href="#/kegiatan">${icon("arrow-left", 20)}Kembali ke daftar</a></div>`;
+    <div><a class="btn btn-outline btn-back" href="#/kegiatan">${icon("arrow-left", 20)}Kembali</a></div>`;
 }
 
 // =============================================================
@@ -782,5 +782,17 @@ function route() {
   const title = $("#main h1")?.textContent;
   document.title = (title ? title + " · " : "") + "Westbridge University";
 }
+// Riwayat navigasi, supaya tombol "Kembali" balik ke halaman sebelumnya
+const HIST = [location.hash || "#/mou"];
+window.addEventListener("hashchange", () => {
+  const h = location.hash;
+  if (HIST.length > 1 && HIST[HIST.length - 2] === h) HIST.pop(); else HIST.push(h);
+});
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".btn-back");
+  if (!b) return;
+  e.preventDefault();
+  if (HIST.length > 1) history.back(); else go(b.getAttribute("href"));
+});
 window.addEventListener("hashchange", route);
 route();
